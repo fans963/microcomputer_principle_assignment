@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug with OpenOCD (XDS110 / MSP432)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+            "servertype": "openocd",
+            "runToEntryPoint": "main",
+            "configFiles": [
+                "/home/fan/workspace/embaded/zephyr/zephyr/boards/ti/msp_exp432p401r_launchxl/support/openocd.cfg"
+            ],
+            "preLaunchCommands": [],
+            "postRestartCommands": [
+                "monitor reset init",
+                "monitor halt",
+                "continue"
+            ],
+            "gdbPath": "/home/fan/zephyr-sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "showDevDebugOutput": "none",
+            "svdFile": ""
+        }
+    ]
+}
